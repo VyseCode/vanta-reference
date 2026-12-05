@@ -588,6 +588,7 @@ export function Workspace() {
           busy={busy}
           control={data.controls.find((control) => control.id === selectedTask.controlId)}
           onAddMetadata={() => openModal("metadata", selectedTask.id)}
+          onAssign={(owner) => updateTask(selectedTask.id, { owner })}
           onClose={() => setSelectedTaskId("")}
           onComplete={() =>
             updateTask(selectedTask.id, {

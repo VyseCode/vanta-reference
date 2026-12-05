@@ -783,6 +783,7 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
 .drawer-section { border-top: 1px solid #edf1ed; margin-top: 16px; padding-top: 15px; }
 .drawer-section > .eyebrow, .drawer-section-heading .eyebrow { font-size: 7.5px; }
 .drawer-owner { align-items: center; display: flex; gap: 8px; margin-top: 10px; }
+.drawer-owner select { appearance: none; background: #f8faf8; border: 1px solid #edf1ed; border-radius: 6px; color: #56685d; cursor: pointer; flex: 1; font-size: 9px; outline: none; padding: 6px 8px; }
 .drawer-owner strong { color: #55655b; font-size: 9.5px; }
 .linked-control { align-items: center; background: #f8faf8; border: 1px solid #edf1ed; border-radius: 8px; display: flex; gap: 8px; margin-top: 9px; padding: 9px; }
 .linked-control-icon { align-items: center; background: #edf5ef; border-radius: 6px; color: #63866d; display: flex; height: 28px; justify-content: center; width: 28px; }

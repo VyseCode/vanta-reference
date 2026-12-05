@@ -1,16 +1,26 @@
 # Vanta Reference
 
-A fictional, local-only security and compliance operations reference built with
-Next.js, React, TypeScript, Tailwind CSS, MongoDB, Mongoose, and Zod.
+A Vanta-inspired, fictional security and compliance operations workspace. Built
+as a local reference app with Next.js 16.4.6 App Router, React 19.3, TypeScript,
+Tailwind CSS 4.3, Mongoose 9.13, and Zod 4.6.
 
-All records are synthetic. Framework status is illustrative only; this project
-does not provide certification, compliance assurance, or legal advice. Do not
-upload or store real evidence, connect real services, or use this as a source of
-compliance decisions.
+## What’s inside
+
+- Framework readiness cards for SOC 2, ISO 27001, and GDPR demo controls
+- Company trust-center preview at `/trust/[slug]`
+- Editable control owners and statuses
+- Evidence task queue with assignment, due dates, completion, and descriptive
+  evidence metadata (no files)
+- Auditor request review and text-only response notes
+- Risk register with example scoring and mitigation workflow
+- Vendor inventory with create, edit, and remove actions
+- Mock integration health controls and a local audit timeline
+- MongoDB persistence for controls, tasks, requests, vendors, risks,
+  integrations, workspace settings, and audit events
 
 ## Local setup
 
-Copy `.env.example` to `.env.local`, start MongoDB, then run:
+Copy `.env.example` to `.env.local`, make sure local MongoDB is running, then:
 
 ```bash
 npm install
@@ -18,40 +28,44 @@ npm run seed
 npm run dev
 ```
 
-The app binds to `127.0.0.1:4029` and defaults to the `vanta_ref` database.
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+The app binds to `127.0.0.1:4029` and defaults to
+`mongodb://127.0.0.1:27017/vanta_ref`.
 
-## Getting Started
+The seed command uses deterministic `$setOnInsert` upserts. It can be run
+repeatedly and never drops or clears collections. The seed data lives in
+`src/lib/seed-data.ts`.
 
-First, run the development server:
+## Checks
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run seed
+npm run smoke
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run smoke` exercises the production UI with Playwright and Google Chrome.
+Set `CHROME_BIN` if Chrome is installed at a different path. The browser test
+cleans up only its specifically named synthetic records and restores any
+seeded records it temporarily edits; it does not clear the database.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/models/` — Mongoose models per workspace collection
+- `src/lib/schemas.ts` — Zod request validation
+- `src/lib/services.ts` — database-backed domain operations and audit logging
+- `src/app/api/` — thin App Router API handlers
+- `src/components/` — workspace shell, workflow views, dialogs, and task panel
+- `scripts/seed.ts` — safe idempotent demo seed
+- `scripts/browser-smoke.ts` — end-to-end browser workflow and persistence checks
 
-## Learn More
+## Important limitations
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All people, vendors, controls, tasks, risks, and activity are fictional demo
+records. Framework readiness is illustrative and is not certification,
+compliance assurance, or legal advice. This app has no authentication and is
+intended to run on loopback only. It does not connect to real services or send
+auditor responses. Evidence references store only descriptive metadata—never
+upload or store real evidence or sensitive information.

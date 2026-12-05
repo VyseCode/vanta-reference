@@ -4,6 +4,8 @@ import { calculateFrameworkReadiness, type Control, type WorkspaceSettings } fro
 import { getSettings, listRecords } from "@/lib/services";
 import { Icon } from "@/components/Icon";
 
+export const instant = false;
+
 export default async function TrustCenterPreview({
   params,
 }: {

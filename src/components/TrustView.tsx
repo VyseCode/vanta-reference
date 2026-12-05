@@ -128,7 +128,7 @@ export function TrustView({
                   defaultValue={settings.trustCenterSlug}
                   maxLength={80}
                   name="trustCenterSlug"
-                  pattern="[a-z0-9-]+"
+                  pattern="[a-z0-9\-]+"
                   required
                 />
               </div>

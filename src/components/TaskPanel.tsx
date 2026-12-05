@@ -5,11 +5,21 @@ import { formatDate } from "./OverviewView";
 import { Icon } from "./Icon";
 import { StatusChip } from "./StatusChip";
 
+const owners = [
+  "Jordan Ellis",
+  "Avery Chen",
+  "Sam Rivera",
+  "Morgan Patel",
+  "Casey Brooks",
+  "Taylor Kim",
+];
+
 export function TaskPanel({
   task,
   control,
   busy,
   onClose,
+  onAssign,
   onComplete,
   onAddMetadata,
 }: {
@@ -17,6 +27,7 @@ export function TaskPanel({
   control?: Control;
   busy: boolean;
   onClose: () => void;
+  onAssign: (owner: string) => void;
   onComplete: () => void;
   onAddMetadata: () => void;
 }) {
@@ -44,7 +55,18 @@ export function TaskPanel({
 
           <div className="drawer-section">
             <span className="eyebrow">ASSIGNED TO</span>
-            <div className="drawer-owner"><span className="avatar avatar-sage">{initials(task.owner)}</span><strong>{task.owner}</strong></div>
+            <div className="drawer-owner">
+              <span className="avatar avatar-sage">{initials(task.owner)}</span>
+              <select
+                aria-label={`Assign owner for ${task.title}`}
+                disabled={busy}
+                onChange={(event) => onAssign(event.target.value)}
+                value={task.owner}
+              >
+                {!owners.includes(task.owner) ? <option value={task.owner}>{task.owner}</option> : null}
+                {owners.map((owner) => <option key={owner} value={owner}>{owner}</option>)}
+              </select>
+            </div>
           </div>
 
           <div className="drawer-section">
