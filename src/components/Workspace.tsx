@@ -47,6 +47,7 @@ type ModalKind =
   | "metadata"
   | "response"
   | "treatment"
+  | "editVendor"
   | "removeVendor"
   | null;
 
@@ -275,6 +276,19 @@ export function Workspace() {
     void mutate(
       () => api("/api/vendors", { method: "POST", body: JSON.stringify(values) }),
       "Vendor added to the inventory.",
+      () => setModal(null),
+    );
+  };
+
+  const updateVendor = (values: ActionFormValues) => {
+    if (!activeId) return;
+    void mutate(
+      () =>
+        api(`/api/vendors/${activeId}`, {
+          method: "PATCH",
+          body: JSON.stringify(values),
+        }),
+      "Vendor details updated.",
       () => setModal(null),
     );
   };
@@ -548,6 +562,7 @@ export function Workspace() {
                 <VendorsView
                   busy={busy}
                   onDelete={(vendor) => openModal("removeVendor", vendor.id)}
+                  onEdit={(vendor) => openModal("editVendor", vendor.id)}
                   onNewVendor={() => openModal("vendor")}
                   search={search}
                   vendors={data.vendors}
@@ -596,6 +611,11 @@ export function Workspace() {
       {modal === "vendor" ? (
         <Modal description="Create a synthetic third-party inventory record." onClose={closeModal} title="Add vendor">
           <VendorForm busy={busy} error={actionError} onCancel={closeModal} onSubmit={createVendor} />
+        </Modal>
+      ) : null}
+      {modal === "editVendor" && selectedVendor ? (
+        <Modal description="Update a fictional third-party inventory record." onClose={closeModal} title="Edit vendor">
+          <VendorForm busy={busy} error={actionError} onCancel={closeModal} onSubmit={updateVendor} vendor={selectedVendor} />
         </Modal>
       ) : null}
       {modal === "risk" ? (

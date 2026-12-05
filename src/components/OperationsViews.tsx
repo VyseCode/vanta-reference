@@ -201,12 +201,14 @@ export function VendorsView({
   search,
   busy,
   onNewVendor,
+  onEdit,
   onDelete,
 }: {
   vendors: Vendor[];
   search: string;
   busy: boolean;
   onNewVendor: () => void;
+  onEdit: (vendor: Vendor) => void;
   onDelete: (vendor: Vendor) => void;
 }) {
   const [statusFilter, setStatusFilter] = useState("all");
@@ -248,7 +250,7 @@ export function VendorsView({
                     <td><StatusChip status={vendor.tier} subtle /></td>
                     <td><StatusChip status={vendor.status} /></td>
                     <td className="muted-cell">{formatDate(vendor.nextReview)}</td>
-                    <td><button className="table-action table-action-danger" disabled={busy} onClick={() => onDelete(vendor)} type="button">Remove</button></td>
+                    <td><div className="vendor-actions"><button className="table-action" disabled={busy} onClick={() => onEdit(vendor)} type="button">Edit</button><button className="table-action table-action-danger" disabled={busy} onClick={() => onDelete(vendor)} type="button">Remove</button></div></td>
                   </tr>
                 ))}
               </tbody>

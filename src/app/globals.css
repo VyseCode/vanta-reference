@@ -578,6 +578,7 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
 .vendor-name-cell { align-items: center; display: flex; gap: 8px; min-width: 135px; }
 .vendor-name-cell strong { color: #45554b; font-size: 10px; font-weight: 680; }
 .vendor-logo { align-items: center; background: #f0f4f0; border: 1px solid #e5ece6; border-radius: 7px; color: #708978; display: inline-flex; font-size: 10px; font-weight: 750; height: 27px; justify-content: center; width: 27px; }
+.vendor-actions { align-items: center; display: flex; gap: 8px; }
 
 .integration-summary { align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 9px; display: flex; justify-content: space-between; padding: 13px 15px; }
 .integration-summary > div { align-items: center; display: flex; gap: 10px; }

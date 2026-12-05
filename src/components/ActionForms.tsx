@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import type { AuditorRequest, Control, EvidenceTask, Risk } from "@/lib/domain";
+import type { AuditorRequest, Control, EvidenceTask, Risk, Vendor } from "@/lib/domain";
 import { Icon } from "./Icon";
 
 const owners = [
@@ -135,11 +135,13 @@ export function RequestForm({
 }
 
 export function VendorForm({
+  vendor,
   busy,
   error,
   onSubmit,
   onCancel,
 }: {
+  vendor?: Vendor;
   busy: boolean;
   error: string;
   onSubmit: (values: Values) => void;
@@ -148,16 +150,16 @@ export function VendorForm({
   return (
     <form className="action-form" onSubmit={(event) => onSubmit(readForm(event))}>
       <div className="form-grid">
-        <Field label="Vendor name"><input autoFocus maxLength={140} name="name" placeholder="Fictional provider" required /></Field>
-        <Field label="Category"><input maxLength={90} name="category" placeholder="e.g. Cloud infrastructure" required /></Field>
-        <Field label="Owner"><select defaultValue="Jordan Ellis" name="owner" required><OwnerOptions /></select></Field>
-        <Field label="Risk tier"><select defaultValue="medium" name="tier" required><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></Field>
-        <Field label="Status"><select defaultValue="active" name="status" required><option value="active">Active</option><option value="under_review">Under review</option><option value="inactive">Inactive</option></select></Field>
-        <Field label="Next review"><input name="nextReview" required type="date" /></Field>
+        <Field label="Vendor name"><input autoFocus defaultValue={vendor?.name ?? ""} maxLength={140} name="name" placeholder="Fictional provider" required /></Field>
+        <Field label="Category"><input defaultValue={vendor?.category ?? ""} maxLength={90} name="category" placeholder="e.g. Cloud infrastructure" required /></Field>
+        <Field label="Owner"><select defaultValue={vendor?.owner ?? "Jordan Ellis"} name="owner" required>{vendor && !owners.includes(vendor.owner) ? <option value={vendor.owner}>{vendor.owner}</option> : null}<OwnerOptions /></select></Field>
+        <Field label="Risk tier"><select defaultValue={vendor?.tier ?? "medium"} name="tier" required><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></Field>
+        <Field label="Status"><select defaultValue={vendor?.status ?? "active"} name="status" required><option value="active">Active</option><option value="under_review">Under review</option><option value="inactive">Inactive</option></select></Field>
+        <Field label="Next review"><input defaultValue={vendor?.nextReview.slice(0, 10) ?? ""} name="nextReview" required type="date" /></Field>
       </div>
       <p className="form-info"><Icon name="cube" size={14} />Use fictional vendor names and synthetic inventory details.</p>
       <FormError message={error} />
-      <FormFooter busy={busy} onCancel={onCancel} submitLabel="Add vendor" />
+      <FormFooter busy={busy} onCancel={onCancel} submitLabel={vendor ? "Save changes" : "Add vendor"} />
     </form>
   );
 }
